@@ -1,0 +1,28 @@
+
+{
+  "name": "owid-energy-mongodb-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "download:data": "node scripts/download-owid.js",
+    "import:data": "node scripts/import-owid.js",
+    "export:cleaned": "node scripts/export-cleaned-data.js"
+  },
+  "dependencies": {
+    "chart.js": "^4.4.7",
+    "dotenv": "^16.4.7",
+    "mongodb": "^7.10.0",
+    "react": "^18.3.1",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "csv-parser": "^3.2.0",
+    "vite": "^6.0.7"
+  }
+}

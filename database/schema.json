@@ -1,0 +1,43 @@
+{
+  "database": "owid_energy_analytics",
+  "collection": "energy_records",
+  "description": "One document per country or region and observation year from the OWID Energy dataset. The importer retains all dataset columns and adds a normalized energy-per-capita field.",
+  "required": [
+    "country",
+    "year"
+  ],
+  "key_fields": {
+    "country": "string; country or region name",
+    "year": "integer; observation year",
+    "iso_code": "string or null; ISO alpha-3 code, null for some aggregates",
+    "population": "number or null",
+    "gdp": "number or null",
+    "total_energy_twh": "number or null; total energy supply in terawatt-hours",
+    "total_energy_per_capita_kwh": "number or null; total energy supply per person",
+    "total_energy_per_capita_normalized": "number or null; derived min-max normalized field",
+    "total_energy_annual_change_pct": "number or null; used for IQR outlier filtering",
+    "fossil_fuels_energy_twh": "number or null",
+    "renewables_energy_twh": "number or null",
+    "nuclear_energy_twh": "number or null",
+    "coal_energy_twh": "number or null",
+    "oil_energy_twh": "number or null",
+    "gas_energy_twh": "number or null",
+    "electricity_generation_twh": "number or null"
+  },
+  "additional_fields": "All other numeric indicators provided in the OWID CSV are retained as numeric fields; blank cells are stored as null.",
+  "indexes": [
+    {
+      "country": 1,
+      "year": 1,
+      "unique": true
+    },
+    {
+      "year": -1,
+      "total_energy_twh": -1
+    },
+    {
+      "iso_code": 1,
+      "year": -1
+    }
+  ]
+}
